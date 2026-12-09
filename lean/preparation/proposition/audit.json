@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The hypothesis includes M = 2 and excludes M = 0 and M = 1. Indices run from 0 through M − 1.",
+      "clause": "length-and-alphabet",
+      "conclusion": "The size and alphabet define all admissible sequences in the subsequent assertion that the sequence cannot have the indicated type.",
+      "definitions": "The alphabet consists of the signed Hamilton basis elements. IsQ8 is the disjunction for 1, −1 and the six elements of Noncentral.",
+      "dependencies": "Section 2.1 specifies the real Hamilton basis and the signed units, whose coordinates are exactly represented by the integer basis.",
+      "hypotheses": "Each sequence has exactly M entries, and each entry independently belongs to Q₈. The lower bound on the length matches Conjecture 5.2.",
+      "nonvacuity": "At every admissible length the constant-one sequence meets the alphabet hypothesis, so the sequence domain is inhabited.",
+      "quantifiers": "Every natural length M satisfying 2 ≤ M and every Fin M-indexed sequence are quantified. The IsQ8 hypothesis applies at each index.",
+      "scope_and_credit": "Blake’s Definition 2.1 on p. 4 and Conjecture 5.2 on p. 8 provide the alphabet and length range for the single-sequence statement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The twist selection excludes the two central elements ±1, while the sequence alphabet continues to permit both.",
+      "clause": "noncentral-twist",
+      "conclusion": "The subsequent failure of type applies separately to each of the six twists listed by Blake.",
+      "definitions": "The three pure basis coordinates represent i, j and k with Hamilton signs. Noncentral lists them and their three negatives.",
+      "dependencies": "The three pure basis coordinates and their negatives are the noncentral units under the multiplication of §2.1.",
+      "hypotheses": "The only hypothesis selecting the twist is membership in the six-element noncentral subset of the source alphabet.",
+      "nonvacuity": "The twist i satisfies Noncentral by its first disjunct, and the other five twists are represented by the remaining disjuncts.",
+      "quantifiers": "For every admissible sequence the target quantifies over each quaternion u together with evidence of Noncentral u.",
+      "scope_and_credit": "Blake explicitly names all six twists in Conjecture 5.2, p. 8. The target states them individually and retains the full scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 and n = M the values are s₀ and s₀u respectively. At n = −1 the value is s_(M−1)u⁻¹.",
+      "clause": "right-extension",
+      "conclusion": "The formula agrees with the source’s right u-twisted extension at every integer index, including indices outside the first block.",
+      "definitions": "The remainder selects s r and the quotient supplies the exponent of the unit with value u and inverse star u. The result is the product s r * u^q.",
+      "dependencies": "Integer Euclidean quotient and remainder, the Mathlib unit power with integer exponent, and the Hamilton product give the source formula.",
+      "hypotheses": "The length bound gives 0 < M, which ensures that the Euclidean remainder lies in Fin M. Each permitted twist has its conjugate as inverse.",
+      "nonvacuity": "For M = 2 and u = i the quotient at n = −1 is −1, so the term of index 1 is multiplied by −i on the right.",
+      "quantifiers": "The extension is defined at every integer n. The decomposition n = qM + r uses q in ℤ and the unique r with 0 ≤ r < M.",
+      "scope_and_credit": "Definition 2.1 on p. 4 specifies the side and the integer exponent of the twist. The formal target uses this extension for each allowed u.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At τ = 0 every term is a letter times its conjugate, giving the real scalar M. Terms reaching the boundary at r + τ = M use the right twist.",
+      "clause": "twisted-autocorrelation",
+      "conclusion": "The Lean value equals the literal base-length twisted autocorrelation from Definition 2.1 under the integral-coordinate embedding.",
+      "definitions": "Each summand is s_r multiplied by the quaternion conjugate of the right-extended entry at r + τ, in the specified order.",
+      "dependencies": "Fin M supplies the sum of exactly M terms. Star is quaternion conjugation, and the embedding preserves both the sum and the ordered products.",
+      "hypotheses": "The base sequence and twist are fixed during the sum. The extension applies to r + τ as a possibly negative integer.",
+      "nonvacuity": "At M = 2, s = (1,1), u = i and τ = 1, the two summands are 1 and −i, so the twisted autocorrelation is 1 − i.",
+      "quantifiers": "Twisted autocorrelation is evaluated for each integer τ and sums once over all residue indices r = 0 through M − 1.",
+      "scope_and_credit": "Definition 2.1 on p. 4 uses a sum over the base length with conjugation on the second factor. Lemma 2.2 gives the separate full-period scaling.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero and positive or negative multiples of M are excluded. Both positive and negative shifts outside those multiples remain in scope.",
+      "clause": "type-condition",
+      "conclusion": "The inner universal condition is precisely the assertion that the sequence has type u, as used under the outer negation.",
+      "definitions": "Integer nondivisibility by M expresses τ nonzero modulo M. Zero is the zero quaternion in the same algebra as the correlation.",
+      "dependencies": "The match uses integer divisibility and the exact correlation definition. Lemma 2.3 explains the equivalence to a positive fundamental interval for these twists.",
+      "hypotheses": "An individual shift incurs the vanishing obligation exactly when it lies outside the multiples of the base length M.",
+      "nonvacuity": "For every M ≥ 2, the shift 1 satisfies M ∤ 1, so the universal vanishing condition has at least one tested shift.",
+      "quantifiers": "For fixed M, s and u, the type predicate quantifies over all integer τ and requires a zero value whenever M ∤ τ.",
+      "scope_and_credit": "Definition 2.1 on p. 4 supplies the full integer quantifier. The restricted range in Lemma 2.3 on p. 5 is an equivalent criterion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The statement includes M = 2 and all larger lengths. The theorem’s witness satisfies 0 < τ < M and M ∤ τ.",
+      "clause": "conjecture-5-2",
+      "conclusion": "The direction is nonexistence of a sequence of the indicated type. An integer off-period shift with nonzero autocorrelation proves the required negation for each input.",
+      "definitions": "The outer negation applies to the universal off-period zero condition defined using the literal twisted autocorrelation.",
+      "dependencies": "The fixed declaration gives an integer shift with nondivisibility and nonzero autocorrelation using the corresponding four definitions. The citation applies those two facts to the frozen vanishing condition.",
+      "hypotheses": "The antecedents give only the lower bound, the eight-letter alphabet and the six permitted twists, as in Blake’s conjecture.",
+      "nonvacuity": "All constant-one sequences with a noncentral twist belong to the input class, and for each M ≥ 2 the off-period shift set is inhabited.",
+      "quantifiers": "The proposition quantifies over every M ≥ 2, every Q₈ sequence of length M and every signed noncentral twist before denying type.",
+      "scope_and_credit": "Conjecture 5.2 on p. 8 is Sam Blake’s. Proposition 5.1 is his partial result, and the full proof is attributed to the TrureTuring contributors.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7ddc7dcf5cee7a4f6c963c260515d1669ae60bd1b28c6a8f637d89b0b13c7874",
+  "repository": "lean4human/L4H-20261209-134513-1734-BlakeNoncentralQuaternionTwist",
+  "reviewer_operation": "site-review-dlQrUTYWdWhJB04EmsUCJe62cdDz7BbshV-A_BljKu0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README records the complete Conjecture 5.2 of Blake’s arXiv:2611.19627v1 and supplies the applicable part of Definition 2.1. The six clauses account for the permitted lengths and alphabet, all six twists, the extension on the whole integer line, the order of the conjugated correlation product, the off-period vanishing condition, and its negation. The integral representation faithfully embeds in the real Hamilton algebra used in the paper. Proposition 5.1 and equation (5.1) provide context for the original conjecture. The frozen target keeps the original quantifiers, and the fixed TrureTuring declaration proves its full scope via an off-period witness.",
+  "source_digest": "b9a262e65f5ab11d6173b0aa08ed1b5469bfa0e605a91343b654fb8ac9fccc03",
+  "target_id": "proposition"
+}

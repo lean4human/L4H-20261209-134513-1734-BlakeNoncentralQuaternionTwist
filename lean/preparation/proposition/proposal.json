@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let \\(M\\ge 2\\) be an integer and \\(s=(s_0,\\ldots,s_{M-1})\\) a sequence over \\(Q_8=\\{\\pm1,\\pm i,\\pm j,\\pm k\\}\\).",
+      "id": "length-and-alphabet",
+      "lean_fragment": "  ∀ (M : ℕ) (hM : 2 ≤ M) (s : Fin M → ℍ[ℤ]),\n    (∀ r, BlakeNoncentralQuaternionTwist.IsQ8 (s r)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let \\(u\\in\\{\\pm i,\\pm j,\\pm k\\}\\).",
+      "id": "noncentral-twist",
+      "lean_fragment": "def BlakeNoncentralQuaternionTwist.Noncentral (u : ℍ[ℤ]) : Prop :=\n  u = BlakeNoncentralQuaternionTwist.qi ∨ u = -BlakeNoncentralQuaternionTwist.qi ∨\n    u = BlakeNoncentralQuaternionTwist.qj ∨ u = -BlakeNoncentralQuaternionTwist.qj ∨\n    u = BlakeNoncentralQuaternionTwist.qk ∨ u = -BlakeNoncentralQuaternionTwist.qk",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The right \\(u\\)-twisted extension \\(E_u[s]\\) is defined on all of \\(\\mathbb Z\\) by\n\\[\nE_u[s]_{qM+r}=s_r u^q,\\qquad q\\in\\mathbb Z,\\quad 0\\le r<M.\n\\]",
+      "id": "right-extension",
+      "lean_fragment": "def BlakeNoncentralQuaternionTwist.extension {M : ℕ} (hM : 0 < M) (s : Fin M → ℍ[ℤ])\n    (u : ℍ[ℤ]) (hu : BlakeNoncentralQuaternionTwist.Noncentral u) (n : ℤ) : ℍ[ℤ] :=\n  s ⟨(n % (M : ℤ)).toNat, by\n    have hpos : (0 : ℤ) < M := by exact_mod_cast hM\n    have h₁ := Int.emod_nonneg n hpos.ne'\n    have h₂ := Int.emod_lt_of_pos n hpos\n    omega⟩ * ↑(BlakeNoncentralQuaternionTwist.twistUnit u hu ^ (n / (M : ℤ)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The corresponding twisted autocorrelation is\n\\[\n\\vartheta_s^u(\\tau)=\\sum_{r=0}^{M-1}s_r\\big(E_u[s]_{r+\\tau}\\big)^*,\\qquad \\tau\\in\\mathbb Z,\n\\]\nwhere \\({}^*\\) denotes quaternion conjugation.",
+      "id": "twisted-autocorrelation",
+      "lean_fragment": "def BlakeNoncentralQuaternionTwist.correlation {M : ℕ} (hM : 0 < M) (s : Fin M → ℍ[ℤ])\n    (u : ℍ[ℤ]) (hu : BlakeNoncentralQuaternionTwist.Noncentral u) (τ : ℤ) : ℍ[ℤ] :=\n  ∑ r : Fin M,\n    s r * star (BlakeNoncentralQuaternionTwist.extension hM s u hu ((r.val : ℤ) + τ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A sequence has type \\(u\\) if \\(\\vartheta_s^u(\\tau)=0\\) at every integer shift \\(\\tau\\) with \\(M\\nmid\\tau\\).",
+      "id": "type-condition",
+      "lean_fragment": "∀ τ : ℤ, ¬ ((M : ℤ) ∣ τ) →\n        BlakeNoncentralQuaternionTwist.correlation (by omega) s u hu τ = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "No sequence of length \\(M\\ge 2\\) over \\(Q_8\\) has type \\(u\\) for any \\(u\\in\\{\\pm i,\\pm j,\\pm k\\}\\).",
+      "id": "conjecture-5-2",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (M : ℕ) (hM : 2 ≤ M) (s : Fin M → ℍ[ℤ]),\n    (∀ r, BlakeNoncentralQuaternionTwist.IsQ8 (s r)) →\n    ∀ (u : ℍ[ℤ]) (hu : BlakeNoncentralQuaternionTwist.Noncentral u),\n      ¬ (∀ τ : ℤ, ¬ ((M : ℤ) ∣ τ) →\n        BlakeNoncentralQuaternionTwist.correlation (by omega) s u hu τ = 0)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9ba1cab29947ba3d6850e1ad8ce2def07c46fb4b",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses the full conjecture using integral Hamilton coordinates, right multiplication by integer powers of the twist, and quaternion conjugation of the shifted factor. The referenced TrureTuring theorem supplies a nonzero off-period autocorrelation for every admissible sequence and twist.",
+      "credit": "Sam Blake posed Conjecture 5.2 in arXiv:2611.19627v1. His Proposition 5.1 gives a four-letter reduction, the length condition 4 ∣ M, and finite exclusions. The full formal proof is due to the TrureTuring contributors and is cited at commit 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+      "motivation": "Blake contrasts single sequences with complementary pairs whose twists are i and −i. The conjecture asks whether a single quaternion sequence of length at least two can have zero twisted autocorrelation at every shift outside the multiples of its length.",
+      "statement": "Prove or disprove Blake’s Conjecture 5.2. No sequence of length \\(M\\ge 2\\) over \\(Q_8\\) has type \\(u\\) for any \\(u\\in\\{\\pm i,\\pm j,\\pm k\\}\\).",
+      "title": "Blake’s Conjecture 5.2 on Noncentral Twists of Quaternion Sequences"
+    },
+    "zh": {
+      "contribution": "Lean 目标用整数坐标的 Hamilton 四元数表述完整猜想，将扭转的整数幂乘在右侧，并对位移后的因子取四元数共轭。所引 TrureTuring 定理为每条合法序列和每种合法扭转给出非零自相关的位移见证。",
+      "credit": "Sam Blake 在 arXiv:2611.19627v1 提出猜想 5.2。他的命题 5.1 给出四字母化约、长度被四整除的必要条件及有限排除。完整的形式化证明由 TrureTuring 贡献者给出，引用固定提交 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5。",
+      "motivation": "Blake 用分别施加 i 和 −i 扭转的互补序列对进行递归构造。猜想询问长度至少为二的单条四元数序列能否在所有并非长度整数倍的位移处具有零扭转自相关。",
+      "statement": "证明或否证 Blake 猜想 5.2。对任意 \\(u\\in\\{\\pm i,\\pm j,\\pm k\\}\\)，不存在长度 \\(M\\ge 2\\) 的 \\(Q_8\\) 序列具有类型 \\(u\\)。",
+      "title": "Blake 关于四元数序列非中心扭转的猜想 5.2"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-134513-1734-BlakeNoncentralQuaternionTwist",
+  "review_scope": {
+    "boundary_cases": "Length two is included. Length one is outside the conjecture, and zero and other multiples of M are outside the vanishing test. Negative indices and negative off-period shifts use the same Euclidean decomposition and integer unit powers.",
+    "correspondence": {
+      "conclusion": "For every such choice, the sequence fails to have type u. Lean negates the statement that the twisted autocorrelation vanishes at every integer τ with M ∤ τ.",
+      "correspondence": "The coordinate inclusion from integral to real Hamilton quaternions preserves multiplication, addition, conjugation, signed unit powers and zero, and is injective. Thus integral and real autocorrelation vanish at exactly the same shifts for these sequences.",
+      "definitions": "The basis (1,i,j,k) uses the Hamilton signs. IsQ8 selects the eight signed units. Euclidean division supplies the index r and the exponent q for the right extension. The base-length sum applies star to the shifted extension factor.",
+      "hypotheses": "Every natural M with 2 ≤ M is allowed. Each index of the length-M sequence must take a value in Q₈. The twist is chosen independently among the six signed imaginary units.",
+      "reviewer": "site-review-dlQrUTYWdWhJB04EmsUCJe62cdDz7BbshV-A_BljKu0",
+      "scope": "The target covers the entire single-sequence conjecture, including every admissible length and each of the six noncentral twists. The theorem of TrureTuring applies to precisely these input hypotheses and gives a positive off-period witness.",
+      "source_statement": "Sam Blake, arXiv:2611.19627v1, §5, Conjecture 5.2, p. 8, together with the quaternion conventions in §2.1, p. 3, and Definition 2.1 in §2.3, p. 4. Lemma 2.3 on p. 5 relates the type condition to the positive fundamental interval."
+    },
+    "dependencies": "The target uses Mathlib quaternion operations, integer division and divisibility, unit powers and finite sums. The source alignment uses the quaternion basis conventions and Definition 2.1. The submitted proof would invoke the separately cited fixed TrureTuring theorem.",
+    "domains": "Lengths are natural numbers with 2 ≤ M, residue indices are Fin M, and extension indices, twist exponents and correlation shifts are integers. All input letters and correlation values use integral Hamilton coordinates.",
+    "nonvacuity": "For each allowed length the constant-one sequence meets IsQ8, the twist i is allowed, and τ = 1 is off-period. At M = 2 these inputs give twisted autocorrelation 1 − i at τ = 1.",
+    "preparer": "site-publication-9ba1cab29947ba3d6850e1ad8ce2def07c46fb4b",
+    "reviewer": "site-review-dlQrUTYWdWhJB04EmsUCJe62cdDz7BbshV-A_BljKu0",
+    "source_sha256": "b9a262e65f5ab11d6173b0aa08ed1b5469bfa0e605a91343b654fb8ac9fccc03",
+    "target_digest": "1650eaad4c39ae001231ee0cc830dcea6559b4f7e0c6c1ed21effd9d1186e660"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Sam Blake"
+    ],
+    "locator": "arXiv:2611.19627v1, §5, Conjecture 5.2, printed and PDF p. 8, following Proposition 5.1 and equation (5.1). Definition 2.1 is on p. 4 and Lemma 2.3 is on p. 5.",
+    "path": "README.md",
+    "prior_credit": "Blake’s Proposition 5.1 shows that a sequence of noncentral type would have length divisible by four and could be reduced to the four-letter alphabet {±1, ±i} after normalizing the twist to i. It excludes lengths 4, 8 and 12 by exhaustive search. The cited TrureTuring theorem proves the full conjecture by exhibiting a nonzero autocorrelation at an integer shift strictly between zero and the length for each admissible sequence and twist.",
+    "revision": "9ba1cab29947ba3d6850e1ad8ce2def07c46fb4b",
+    "sha256": "b9a262e65f5ab11d6173b0aa08ed1b5469bfa0e605a91343b654fb8ac9fccc03"
+  },
+  "source_digest": "b9a262e65f5ab11d6173b0aa08ed1b5469bfa0e605a91343b654fb8ac9fccc03",
+  "sources": {
+    "README.md": {
+      "sha256": "b9a262e65f5ab11d6173b0aa08ed1b5469bfa0e605a91343b654fb8ac9fccc03"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.QuaternionBasis\nimport Mathlib.Algebra.CharP.Lemmas\nimport Mathlib.Data.ZMod.Basic\nimport Mathlib.RingTheory.Polynomial.Basic\n\nopen scoped Quaternion BigOperators\n\nprivate abbrev BlakeNoncentralQuaternionTwist.qi : ℍ[ℤ] := ⟨0, 1, 0, 0⟩\nprivate abbrev BlakeNoncentralQuaternionTwist.qj : ℍ[ℤ] := ⟨0, 0, 1, 0⟩\nprivate abbrev BlakeNoncentralQuaternionTwist.qk : ℍ[ℤ] := ⟨0, 0, 0, 1⟩\n\n/-- The six noncentral elements of the Hamilton quaternion alphabet. -/\ndef BlakeNoncentralQuaternionTwist.Noncentral (u : ℍ[ℤ]) : Prop :=\n  u = BlakeNoncentralQuaternionTwist.qi ∨ u = -BlakeNoncentralQuaternionTwist.qi ∨\n    u = BlakeNoncentralQuaternionTwist.qj ∨ u = -BlakeNoncentralQuaternionTwist.qj ∨\n    u = BlakeNoncentralQuaternionTwist.qk ∨ u = -BlakeNoncentralQuaternionTwist.qk\n\n/-- The eight letters of Blake's alphabet, in integral Hamilton coordinates. -/\ndef BlakeNoncentralQuaternionTwist.IsQ8 (u : ℍ[ℤ]) : Prop :=\n  u = 1 ∨ u = -1 ∨ BlakeNoncentralQuaternionTwist.Noncentral u\n\nprivate def BlakeNoncentralQuaternionTwist.twistUnit (u : ℍ[ℤ])\n    (hu : BlakeNoncentralQuaternionTwist.Noncentral u) : ℍ[ℤ]ˣ where\n  val := u\n  inv := star u\n  val_inv := by\n    rcases hu with rfl | rfl | rfl | rfl | rfl | rfl\n    all_goals ext <;> decide\n  inv_val := by\n    rcases hu with rfl | rfl | rfl | rfl | rfl | rfl\n    all_goals ext <;> decide\n\n/-- For the Euclidean decomposition `n = qM + r`, return `s r * u ^ q`. -/\ndef BlakeNoncentralQuaternionTwist.extension {M : ℕ} (hM : 0 < M) (s : Fin M → ℍ[ℤ])\n    (u : ℍ[ℤ]) (hu : BlakeNoncentralQuaternionTwist.Noncentral u) (n : ℤ) : ℍ[ℤ] :=\n  s ⟨(n % (M : ℤ)).toNat, by\n    have hpos : (0 : ℤ) < M := by exact_mod_cast hM\n    have h₁ := Int.emod_nonneg n hpos.ne'\n    have h₂ := Int.emod_lt_of_pos n hpos\n    omega⟩ * ↑(BlakeNoncentralQuaternionTwist.twistUnit u hu ^ (n / (M : ℤ)))\n\n/-- The literal twisted autocorrelation with Blake's order of the quaternion factors. -/\ndef BlakeNoncentralQuaternionTwist.correlation {M : ℕ} (hM : 0 < M) (s : Fin M → ℍ[ℤ])\n    (u : ℍ[ℤ]) (hu : BlakeNoncentralQuaternionTwist.Noncentral u) (τ : ℤ) : ℍ[ℤ] :=\n  ∑ r : Fin M,\n    s r * star (BlakeNoncentralQuaternionTwist.extension hM s u hu ((r.val : ℤ) + τ))\n\n/-- Blake's Conjecture 5.2 with the type condition of Definition 2.1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (M : ℕ) (hM : 2 ≤ M) (s : Fin M → ℍ[ℤ]),\n    (∀ r, BlakeNoncentralQuaternionTwist.IsQ8 (s r)) →\n    ∀ (u : ℍ[ℤ]) (hu : BlakeNoncentralQuaternionTwist.Noncentral u),\n      ¬ (∀ τ : ℤ, ¬ ((M : ℤ) ∣ τ) →\n        BlakeNoncentralQuaternionTwist.correlation (by omega) s u hu τ = 0)\n",
+    "state": "preparing",
+    "target_digest": "1650eaad4c39ae001231ee0cc830dcea6559b4f7e0c6c1ed21effd9d1186e660"
+  },
+  "target_id": "proposition"
+}
