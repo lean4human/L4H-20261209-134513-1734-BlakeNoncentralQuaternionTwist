@@ -24,6 +24,30 @@
           "value": "该猜想问长度至少为二的单条四元数序列能否承载非中心扭转，并使所有非周期位移的自相关为零。Blake 的递归构造使用互补序列对承载这类扭转。"
         }
       },
+      "review": {
+        "boundary_cases": "Length two is included. Length one is outside the conjecture, and zero and other multiples of M are outside the vanishing test. Negative indices and negative off-period shifts use the same Euclidean decomposition and integer unit powers.",
+        "correspondence": {
+          "conclusion": "For every such choice, the sequence fails to have type u. Lean negates the statement that the twisted autocorrelation vanishes at every integer τ with M ∤ τ.",
+          "correspondence": "The coordinate inclusion from integral to real Hamilton quaternions preserves multiplication, addition, conjugation, signed unit powers and zero, and is injective. Thus integral and real autocorrelation vanish at exactly the same shifts for these sequences.",
+          "definitions": "The basis (1,i,j,k) uses the Hamilton signs. IsQ8 selects the eight signed units. Euclidean division supplies the index r and the exponent q for the right extension. The base-length sum applies star to the shifted extension factor.",
+          "hypotheses": "Every natural M with 2 ≤ M is allowed. Each index of the length-M sequence must take a value in Q₈. The twist is chosen independently among the six signed imaginary units.",
+          "reviewer": "site-review-dlQrUTYWdWhJB04EmsUCJe62cdDz7BbshV-A_BljKu0",
+          "scope": "The target covers the entire single-sequence conjecture, including every admissible length and each of the six noncentral twists. The theorem of TrureTuring applies to precisely these input hypotheses and gives a positive off-period witness.",
+          "source_statement": "Sam Blake, arXiv:2611.19627v1, §5, Conjecture 5.2, p. 8, together with the quaternion conventions in §2.1, p. 3, and Definition 2.1 in §2.3, p. 4. Lemma 2.3 on p. 5 relates the type condition to the positive fundamental interval."
+        },
+        "dependencies": "The target uses Mathlib quaternion operations, integer division and divisibility, unit powers and finite sums. The source alignment uses the quaternion basis conventions and Definition 2.1. The submitted proof would invoke the separately cited fixed TrureTuring theorem.",
+        "domains": "Lengths are natural numbers with 2 ≤ M, residue indices are Fin M, and extension indices, twist exponents and correlation shifts are integers. All input letters and correlation values use integral Hamilton coordinates.",
+        "evidence": {
+          "audit_sha256": "7fdbbd972de4847254c7c7af276958568d7a0b6c250bcb8b78e5d03f2e98f39d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7ddc7dcf5cee7a4f6c963c260515d1669ae60bd1b28c6a8f637d89b0b13c7874"
+        },
+        "nonvacuity": "For each allowed length the constant-one sequence meets IsQ8, the twist i is allowed, and τ = 1 is off-period. At M = 2 these inputs give twisted autocorrelation 1 − i at τ = 1.",
+        "preparer": "site-publication-9ba1cab29947ba3d6850e1ad8ce2def07c46fb4b",
+        "reviewer": "site-review-dlQrUTYWdWhJB04EmsUCJe62cdDz7BbshV-A_BljKu0",
+        "source_sha256": "b9a262e65f5ab11d6173b0aa08ed1b5469bfa0e605a91343b654fb8ac9fccc03",
+        "target_digest": "1650eaad4c39ae001231ee0cc830dcea6559b4f7e0c6c1ed21effd9d1186e660"
+      },
       "source": {
         "authors": [
           "Sam Blake"
@@ -34,7 +58,7 @@
         "revision": "9ba1cab29947ba3d6850e1ad8ce2def07c46fb4b",
         "sha256": "b9a262e65f5ab11d6173b0aa08ed1b5469bfa0e605a91343b654fb8ac9fccc03"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1650eaad4c39ae001231ee0cc830dcea6559b4f7e0c6c1ed21effd9d1186e660"
     }
   }
