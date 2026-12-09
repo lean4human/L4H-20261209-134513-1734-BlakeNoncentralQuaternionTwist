@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-134513-1734-BlakeNoncentralQuaternionTwist",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove or disprove Blake’s Conjecture 5.2. No sequence of length \\(M\\ge 2\\) over \\(Q_8\\) has type \\(u\\) for any \\(u\\in\\{\\pm i,\\pm j,\\pm k\\}\\).",
+          "title": "Blake’s Conjecture 5.2 on Noncentral Twists of Quaternion Sequences",
+          "value": "The conjecture asks whether any single quaternion sequence of length at least two can carry a noncentral twist with zero off-period autocorrelations. In Blake’s recursive construction, complementary pairs can carry these twists."
+        },
+        "zh": {
+          "statement": "证明或否证 Blake 猜想 5.2。对任意 \\(u\\in\\{\\pm i,\\pm j,\\pm k\\}\\)，不存在长度 \\(M\\ge 2\\) 的 \\(Q_8\\) 序列具有类型 \\(u\\)。",
+          "title": "Blake 关于四元数序列非中心扭转的猜想 5.2",
+          "value": "该猜想问长度至少为二的单条四元数序列能否承载非中心扭转，并使所有非周期位移的自相关为零。Blake 的递归构造使用互补序列对承载这类扭转。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Sam Blake"
+        ],
+        "locator": "arXiv:2611.19627v1, §5, Conjecture 5.2, printed and PDF p. 8, following Proposition 5.1 and equation (5.1). Definition 2.1 is on p. 4 and Lemma 2.3 is on p. 5.",
+        "path": "README.md",
+        "prior_credit": "Blake’s Proposition 5.1 shows that a sequence of noncentral type would have length divisible by four and could be reduced to the four-letter alphabet {±1, ±i} after normalizing the twist to i. It excludes lengths 4, 8 and 12 by exhaustive search. The cited TrureTuring theorem proves the full conjecture by exhibiting a nonzero autocorrelation at an integer shift strictly between zero and the length for each admissible sequence and twist.",
+        "revision": "9ba1cab29947ba3d6850e1ad8ce2def07c46fb4b",
+        "sha256": "b9a262e65f5ab11d6173b0aa08ed1b5469bfa0e605a91343b654fb8ac9fccc03"
+      },
+      "state": "preparing",
+      "target_digest": "1650eaad4c39ae001231ee0cc830dcea6559b4f7e0c6c1ed21effd9d1186e660"
+    }
+  }
 }
